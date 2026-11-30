@@ -1,17 +1,22 @@
 import SkillGroup from "./SkillGroup"
+import { useApparition } from "../hooks/useApparition"
 import styles from "./About.module.css"
 
 function About() {
+    // Une apparition par colonne ; la colonne de droite arrive 150 ms après
+    const [refGauche, apparitionGauche] = useApparition()
+    const [refDroite, apparitionDroite] = useApparition()
+
     return (
         <section id="a-propos" className={styles.corps}>
-            <div className={styles.gauche}>
+            <div ref={refGauche} className={`${styles.gauche} ${apparitionGauche}`}>
                 <h2>À propos</h2>
                 <p>Présentation en quelques lignes</p>
                 <a href="/cv/CV-Clement-Adrot.pdf" download="CV_Adrot_Clement.pdf" className={styles.boutonCv}>
                     Télécharger mon CV (en PDF) <span aria-hidden="true">↓</span>
                 </a>
             </div>
-            <div className={styles.droite}>
+            <div ref={refDroite} className={`${styles.droite} ${apparitionDroite}`} style={{ "--delai": "150ms" }}>
                 <h3>Compétences</h3>
                 <ul className={styles.menu}>
                     <li>

@@ -1,0 +1,65 @@
+/* Un titre de section plus discret que les autres : c'est un complément de « Mes projets » */
+.titre {
+    font-size: 28px;
+}
+
+.liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--trait);
+}
+
+/* Mobile : le texte, puis le lien en dessous */
+.ligne {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    padding: var(--espace-4) 0;
+    border-bottom: 1px solid var(--trait);
+}
+
+.nom {
+    margin: 0 0 var(--espace-1);
+    font-size: 20px;
+}
+
+.annee {
+    margin-left: var(--espace-2);
+    color: var(--encre-douce);
+    font-family: var(--police-texte);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.resume {
+    margin: 0;
+    color: var(--encre-douce);
+}
+
+.lien {
+    align-self: flex-start;
+    padding: 10px 0;
+    font-weight: 500;
+}
+
+/* Tablette et ordinateur : le texte à gauche, le lien à droite */
+@media (min-width: 768px) {
+    .ligne {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--espace-6);
+    }
+
+    .lien {
+        align-self: center;
+        flex-shrink: 0;
+    }
+}
+
+@media (min-width: 1024px) {
+    .titre {
+        font-size: 36px;
+    }
+}

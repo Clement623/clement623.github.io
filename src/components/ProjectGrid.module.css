@@ -1,6 +1,13 @@
 .intro {
-    margin-bottom: var(--espace-6);
+    margin-bottom: var(--espace-5);
     color: var(--encre-douce);
+}
+
+/* « 2 projets » : petit texte sous les filtres */
+.compteur {
+    margin-bottom: var(--espace-5);
+    color: var(--encre-douce);
+    font-size: 15px;
 }
 
 /* Mobile : une carte par ligne */

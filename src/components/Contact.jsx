@@ -1,9 +1,12 @@
+import { useApparition } from "../hooks/useApparition"
 import styles from "./Contact.module.css"
 
 function Contact() {
+    const [ref, classeApparition] = useApparition()
+
     return (
         <section id="contact">
-            <div className={styles.bloc}>
+            <div ref={ref} className={`${styles.bloc} ${classeApparition}`}>
                 <h2>On en parle ?</h2>
                 <p className={styles.texte}>Ce que je recherche</p>
                 {/* <wbr /> : si l'adresse ne tient pas sur une ligne, elle se coupe après le @ */}

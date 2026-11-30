@@ -14,13 +14,16 @@
     margin: 0;
 }
 
-/* « #top » ramène en haut de la page, sans avoir besoin d'un id */
+/* Le bouton « Haut de page », présenté comme un simple lien */
 .haut {
-    display: inline-block;
+    align-self: flex-start;
     padding: 10px 0;
+    border: none;
+    background: none;
     color: var(--encre);
+    font: inherit;
     font-weight: 500;
-    text-decoration: none;
+    cursor: pointer;
 }
 
 .haut:hover {

@@ -1,0 +1,19 @@
+.rubrique {
+    margin-bottom: var(--espace-7);
+}
+
+.rubrique:last-child {
+    margin-bottom: 0;
+}
+
+/* Titre de rubrique de la page projet : 28 px sur mobile, 36 px sur ordinateur (charte) */
+.titre {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+@media (min-width: 1024px) {
+    .titre {
+        font-size: 36px;
+    }
+}

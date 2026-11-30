@@ -1,0 +1,62 @@
+.nav {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-4);
+    margin-top: var(--espace-section);
+}
+
+/* Chaque lien est un grand bloc coloré */
+.lien {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+    padding: var(--espace-5);
+    border-radius: var(--arrondi-carte);
+    color: var(--encre);
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.lien:hover {
+    color: var(--encre);
+    transform: translateY(-2px);
+}
+
+.precedent {
+    background-color: var(--aplat-peche);
+}
+
+.suivant {
+    background-color: var(--aplat-menthe);
+    text-align: right;
+}
+
+.etiquette {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.nom {
+    font-family: var(--police-titre);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Tablette et ordinateur : deux colonnes ; « suivant » reste toujours à droite,
+   même quand il n'y a pas de projet précédent */
+@media (min-width: 768px) {
+    .nav {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .suivant {
+        grid-column: 2;
+    }
+}
+
+@media (min-width: 1024px) {
+    .nom {
+        font-size: 28px;
+    }
+}

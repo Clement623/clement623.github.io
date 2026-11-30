@@ -1,0 +1,31 @@
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+    margin-bottom: var(--espace-3);
+}
+
+/* Chaque filtre : une pilule de 44 px de haut au moins */
+.filtre {
+    padding: 9px 18px;
+    border: 1px solid var(--trait);
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--surface);
+    color: var(--encre);
+    font: inherit;              /* un bouton ne prend pas la police du site par défaut */
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.filtre:hover {
+    background-color: var(--aplat-rose);
+}
+
+/* Le filtre actif : framboise (charte). Le style suit aria-pressed,
+   l'attribut qui dit aussi aux lecteurs d'écran quel bouton est enfoncé. */
+.filtre[aria-pressed="true"] {
+    border-color: var(--couleur-principale);
+    background-color: var(--couleur-principale);
+    color: var(--surface);
+}

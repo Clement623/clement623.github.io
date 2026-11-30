@@ -1,0 +1,123 @@
+/* La page : même largeur maximale et mêmes marges que les sections de l'accueil */
+.page {
+    max-width: var(--largeur-max);
+    margin: var(--espace-5) auto var(--espace-section);
+    padding: 0 var(--marge-page);
+}
+
+/* L'image principale, dans un grand cadre lilas avec deux formes décoratives */
+.visuel {
+    position: relative;
+    margin: var(--espace-7) 0;
+    padding: var(--espace-5) var(--espace-5) 0;
+    overflow: hidden;
+    border-radius: var(--arrondi-bloc);
+    background-color: var(--aplat-lilas);
+}
+
+.visuel::before,
+.visuel::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+}
+
+/* Quart de cercle citron en haut à droite */
+.visuel::before {
+    top: -60px;
+    right: -60px;
+    width: 160px;
+    height: 160px;
+    background-color: var(--aplat-citron);
+}
+
+/* Demi-cercle rose en bas à gauche */
+.visuel::after {
+    bottom: -50px;
+    left: -50px;
+    width: 130px;
+    height: 130px;
+    background-color: var(--aplat-rose);
+}
+
+/* L'image passe devant les formes (position + z-index) */
+.image {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--arrondi-capture) var(--arrondi-capture) 0 0;
+    background-color: var(--surface);
+}
+
+/* « En bref » puis les rubriques : l'un sous l'autre sur mobile */
+.corps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-7);
+}
+
+/* Le résultat, dans un encadré menthe */
+.resultat {
+    padding: var(--espace-4) var(--espace-5);
+    border-radius: var(--arrondi-image);
+    background-color: var(--aplat-menthe);
+}
+
+/* « Ce que j'ai appris » : une liste à puces framboise */
+.appris {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.appris li {
+    display: flex;
+    gap: var(--espace-3);
+}
+
+.appris li::before {
+    content: "";
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    margin-top: 0.65em;
+    border-radius: 50%;
+    background-color: var(--couleur-principale);
+}
+
+@media (min-width: 768px) {
+    .visuel {
+        padding: var(--espace-7) var(--espace-7) 0;
+    }
+
+    .visuel::before {
+        top: -80px;
+        right: -80px;
+        width: 240px;
+        height: 240px;
+    }
+}
+
+/* Ordinateur : « En bref » à gauche, qui reste visible pendant qu'on lit (sticky) */
+@media (min-width: 1024px) {
+    .visuel {
+        padding: var(--espace-8) var(--espace-8) 0;
+    }
+
+    .corps {
+        grid-template-columns: 300px 1fr;
+        gap: var(--espace-8);
+    }
+
+    .corps > aside {
+        position: sticky;
+        top: var(--espace-5);
+        align-self: start;
+    }
+}

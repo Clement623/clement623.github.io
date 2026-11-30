@@ -1,0 +1,137 @@
+.erreur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Le « 404 » : deux 4 et un rond menthe avec un point framboise à la place du 0 */
+.chiffres {
+    position: relative;
+    isolation: isolate;     /* les formes en z-index -1 restent derrière les chiffres, mais visibles */
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    margin-bottom: var(--espace-5);
+    color: var(--encre);
+    font-family: var(--police-titre);
+    font-size: 110px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.zero {
+    display: grid;
+    place-items: center;
+    width: 0.8em;
+    height: 0.8em;
+    border-radius: 50%;
+    background-color: var(--aplat-menthe);
+}
+
+.zero::after {
+    content: "";
+    width: 0.25em;
+    height: 0.25em;
+    border-radius: 50%;
+    background-color: var(--couleur-principale);
+}
+
+/* Les deux petites formes autour : un point citron et une pilule lilas */
+.chiffres::before,
+.chiffres::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+}
+
+.chiffres::before {
+    top: -12px;
+    left: -24px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--aplat-citron);
+}
+
+.chiffres::after {
+    right: -32px;
+    bottom: 4px;
+    width: 70px;
+    height: 26px;
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--aplat-lilas);
+    transform: rotate(-12deg);
+}
+
+.badge {
+    padding: 4px 12px;
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--aplat-rose);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Taille d'un titre de section : le message compte plus que le chiffre */
+.titre {
+    font-size: 34px;
+    line-height: 1.05;
+}
+
+.texte {
+    margin-bottom: var(--espace-6);
+    color: var(--encre-douce);
+}
+
+.boutons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espace-3);
+}
+
+.principal,
+.secondaire {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 24px;
+    border: 2px solid;
+    border-radius: var(--arrondi-pilule);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.principal {
+    border-color: var(--couleur-principale);
+    background-color: var(--couleur-principale);
+    color: var(--surface);
+}
+
+.principal:hover {
+    border-color: var(--couleur-principale-survol);
+    background-color: var(--couleur-principale-survol);
+    color: var(--surface);
+    transform: translateY(-1px);
+}
+
+.secondaire {
+    border-color: var(--encre);
+    background-color: var(--surface);
+    color: var(--encre);
+}
+
+.secondaire:hover {
+    color: var(--couleur-principale-survol);
+    transform: translateY(-1px);
+}
+
+@media (min-width: 1024px) {
+    .chiffres {
+        font-size: 160px;
+    }
+
+    .titre {
+        font-size: 54px;
+    }
+}

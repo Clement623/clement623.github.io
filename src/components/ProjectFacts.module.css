@@ -1,0 +1,41 @@
+.bref {
+    padding: var(--espace-5);
+    border: 1px solid var(--trait);
+    border-radius: var(--arrondi-carte);
+    background-color: var(--surface);
+}
+
+.titre {
+    margin-bottom: var(--espace-4);
+    font-size: 20px;
+}
+
+/* Mobile : deux colonnes d'informations, comme sur la maquette */
+.liste {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--espace-4);
+    margin: 0;
+}
+
+/* L'intitulé, en petite étiquette majuscule */
+.liste dt {
+    color: var(--encre-douce);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.liste dd {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Ordinateur : l'encadré est étroit, une seule colonne */
+@media (min-width: 1024px) {
+    .liste {
+        grid-template-columns: 1fr;
+    }
+}

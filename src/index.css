@@ -134,6 +134,12 @@ a:hover {
     outline-offset: 3px;
 }
 
+/* Les éléments qui reçoivent le focus par programme (titre d'une nouvelle page,
+   section atteinte par le menu) n'affichent pas de contour : ils ne sont pas cliquables */
+[tabindex="-1"]:focus {
+    outline: none;
+}
+
 /* Toutes les sections de l'accueil : même largeur maximale, centrées,
    avec la même marge sur les côtés et le même espace entre elles */
 main > section {
@@ -142,14 +148,10 @@ main > section {
     padding: 0 var(--marge-page);
 }
 
-/* Défilement doux vers les sections (#projets, #contact…),
-   sauf si le visiteur a demandé moins d'animations dans ses réglages */
-@media (prefers-reduced-motion: no-preference) {
-    html {
-        scroll-behavior: smooth;
-    }
-}
+/* Le défilement doux vers les sections (#projets, #contact…) est géré en JavaScript,
+   dans GestionDefilement.jsx : avec HashRouter, le « # » de l'adresse sert au routage. */
 
+/* Si le visiteur a demandé moins d'animations dans ses réglages : pas de transitions */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         transition: none !important;

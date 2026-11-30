@@ -1,0 +1,71 @@
+.galerie {
+    margin-top: var(--espace-section);
+}
+
+.titre {
+    font-size: 28px;
+    line-height: 1.1;
+}
+
+/* Mobile : une image par ligne ; tablette : deux ; ordinateur : trois */
+.grille {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.figure {
+    margin: 0;
+}
+
+/* La tuile colorée, d'où sort l'écran de téléphone */
+.tuile {
+    padding: var(--espace-6) var(--espace-6) 0;
+    overflow: hidden;
+    border-radius: var(--arrondi-carte);
+    background-color: var(--aplat-peche);
+}
+
+/* Une couleur par tuile, dans l'ordre de la maquette : pêche, menthe, rose */
+.grille > li:nth-child(3n + 2) .tuile {
+    background-color: var(--aplat-menthe);
+}
+
+.grille > li:nth-child(3n + 3) .tuile {
+    background-color: var(--aplat-rose);
+}
+
+/* L'écran est recadré pour que toutes les tuiles aient la même hauteur */
+.image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--arrondi-image) var(--arrondi-image) 0 0;
+    box-shadow: 0 8px 24px rgba(47, 24, 45, 0.12);
+}
+
+.legende {
+    margin-top: var(--espace-3);
+    color: var(--encre-douce);
+    font-size: 15px;
+}
+
+@media (min-width: 768px) {
+    .grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .grille {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .titre {
+        font-size: 36px;
+    }
+}

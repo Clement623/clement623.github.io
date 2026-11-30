@@ -1,6 +1,8 @@
 /* La carte est une colonne Flexbox qui prend toute la hauteur de sa case :
-   les mots-clés peuvent ainsi s'aligner en bas de toutes les cartes d'une ligne. */
+   les mots-clés peuvent ainsi s'aligner en bas de toutes les cartes d'une ligne.
+   position: relative sert au lien étendu à toute la carte (voir .lien::after). */
 .card {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -17,9 +19,9 @@
     box-shadow: 0 12px 28px rgba(47, 24, 45, 0.12);
 }
 
-/* Focus clavier : même contour violet que les boutons.
-   Il s'affichera quand la carte contiendra un lien vers la page projet (phase 6). */
-.card:focus-within {
+/* Focus clavier : quand le lien de la carte a le focus, le contour violet
+   entoure toute la carte. :has() = « la carte qui contient un élément… » */
+.card:has(:focus-visible) {
     outline: 3px solid var(--couleur-accent);
     outline-offset: 3px;
 }
@@ -48,18 +50,51 @@
     margin: 0 var(--espace-2) var(--espace-2);
 }
 
+/* Le lien du titre… */
+.lien {
+    color: var(--encre);
+    text-decoration: none;
+}
+
+.lien:hover {
+    color: var(--encre);
+}
+
+/* …dont le contour de focus est déjà affiché par la carte entière */
+.lien:focus-visible {
+    outline: none;
+}
+
+/* …et qui s'étend à toute la carte : un pseudo-élément transparent posé
+   par-dessus la carte rend toute sa surface cliquable */
+.lien::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
 .summary {
     margin: 0 var(--espace-2) var(--espace-4);
     color: var(--encre-douce);
 }
 
-/* margin-top: auto pousse les mots-clés tout en bas de la carte */
+/* Le bas de la carte : les mots-clés à gauche, la flèche à droite.
+   margin-top: auto le pousse tout en bas de la carte. */
+.bas {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--espace-3);
+    margin: auto var(--espace-2) var(--espace-2);
+}
+
 .tag {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espace-2);
     list-style: none;
-    margin: auto var(--espace-2) var(--espace-2);
+    margin: 0;
     padding: 0;
 }
 
@@ -69,4 +104,21 @@
     border-radius: var(--arrondi-pilule);
     font-size: 14px;
     font-weight: 500;
+}
+
+/* La flèche dans un rond encre ; framboise au survol de la carte */
+.fleche {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--encre);
+    color: var(--surface);
+    transition: background-color 0.2s;
+}
+
+.card:hover .fleche {
+    background-color: var(--couleur-principale);
 }

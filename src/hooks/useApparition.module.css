@@ -1,0 +1,26 @@
+/* Les animations ne s'appliquent que si le visiteur n'a pas demandé
+   moins d'animations dans les réglages de son appareil.
+   Sinon, ces règles sont ignorées et tout s'affiche directement. */
+@media (prefers-reduced-motion: no-preference) {
+    /* En attendant d'arriver à l'écran : invisible */
+    .cache {
+        opacity: 0;
+    }
+
+    /* À l'écran : l'animation se joue une fois.
+       --delai permet de décaler les éléments les uns après les autres. */
+    .visible {
+        animation: apparaitre 0.6s ease backwards;
+        animation-delay: var(--delai, 0ms);
+    }
+}
+
+/* Point de départ : transparent et 16 px plus bas.
+   Pas de point d'arrivée : l'élément revient simplement à son style normal,
+   ce qui laisse fonctionner les effets de survol après l'animation. */
+@keyframes apparaitre {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+}

@@ -11,13 +11,20 @@
     padding: var(--espace-4) var(--marge-page);
 }
 
+/* Le nom : un lien vers l'accueil, sans soulignement */
 .nom {
     display: flex;
     align-items: center;
     gap: var(--espace-3);
     margin: 0;
+    color: var(--encre);
     font-family: var(--police-titre);
     font-weight: 700;
+    text-decoration: none;
+}
+
+.nom:hover {
+    color: var(--encre);
 }
 
 /* Le rond framboise avec les initiales */
@@ -50,8 +57,67 @@
     transition: background-color 0.2s;
 }
 
-/* Survol : fond rose (charte) */
-.menu a:hover {
+/* Survol, et rubrique en cours : fond rose (charte) */
+.menu a:hover,
+.menu .actif {
     background-color: var(--aplat-rose);
     color: var(--encre);
+}
+
+/* ---------- Menu mobile ---------- */
+
+/* Le bouton burger */
+.burger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-2);
+    padding: 8px 18px;
+    border: 2px solid var(--encre);
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--surface);
+    color: var(--encre);
+    font: inherit;              /* un bouton ne prend pas la police du site par défaut */
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.burger:hover {
+    background-color: var(--aplat-rose);
+}
+
+/* Sur mobile, le menu est caché… */
+.head nav {
+    display: none;
+}
+
+/* …sauf quand il a la classe « ouvert » : il prend alors toute la largeur,
+   sous le nom et le bouton, avec les liens les uns sous les autres */
+.head nav.ouvert {
+    display: block;
+    flex-basis: 100%;
+    padding-top: var(--espace-2);
+    border-top: 1px solid var(--trait);
+}
+
+.ouvert .menu {
+    flex-direction: column;
+}
+
+/* ---------- Tablette et ordinateur : pas de burger, menu toujours visible ---------- */
+@media (min-width: 768px) {
+    .burger {
+        display: none;
+    }
+
+    .head nav,
+    .head nav.ouvert {
+        display: block;
+        flex-basis: auto;
+        padding-top: 0;
+        border-top: none;
+    }
+
+    .ouvert .menu {
+        flex-direction: row;
+    }
 }

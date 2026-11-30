@@ -1,0 +1,111 @@
+.retour {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-2);
+    margin-bottom: var(--espace-5);
+    padding: 10px 0;
+    color: var(--encre);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.retour:hover {
+    color: var(--couleur-principale-survol);
+}
+
+/* Le type de projet (lilas) et l'année (pêche) */
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+    margin-bottom: var(--espace-4);
+}
+
+.type,
+.annee {
+    padding: 4px 12px;
+    border-radius: var(--arrondi-pilule);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.type {
+    background-color: var(--aplat-lilas);
+}
+
+.annee {
+    background-color: var(--aplat-peche);
+}
+
+.titre {
+    margin-bottom: var(--espace-4);
+}
+
+.accroche {
+    margin-bottom: var(--espace-6);
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+/* Les deux boutons : l'un sous l'autre sur mobile, côte à côte ensuite */
+.liens {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+}
+
+.principal,
+.secondaire {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espace-2);
+    padding: 12px 24px;
+    border: 2px solid;
+    border-radius: var(--arrondi-pilule);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.principal {
+    border-color: var(--couleur-principale);
+    background-color: var(--couleur-principale);
+    color: var(--surface);
+}
+
+.principal:hover {
+    border-color: var(--couleur-principale-survol);
+    background-color: var(--couleur-principale-survol);
+    color: var(--surface);
+    transform: translateY(-1px);
+}
+
+.secondaire {
+    border-color: var(--encre);
+    background-color: var(--surface);
+    color: var(--encre);
+}
+
+.secondaire:hover {
+    color: var(--couleur-principale-survol);
+    transform: translateY(-1px);
+}
+
+@media (min-width: 768px) {
+    .liens {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .principal,
+    .secondaire {
+        display: inline-flex;
+    }
+}
+
+@media (min-width: 1024px) {
+    .accroche {
+        font-size: 21px;
+    }
+}
