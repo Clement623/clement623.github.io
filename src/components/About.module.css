@@ -27,7 +27,7 @@
     transform: translateY(-1px);
 }
 
-/* Les trois blocs de compétences, l'un sous l'autre */
+/* Les blocs de compétences, l'un sous l'autre */
 .menu {
     display: flex;
     flex-direction: column;

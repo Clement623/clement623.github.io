@@ -20,24 +20,24 @@ export const projects = [
             code: "https://github.com/Clement623/gestion-carburant"
         },
         bref: {
-            contexte: "[Formation, projet perso, client…]",
-            role: "[Projet solo ou en équipe, et ta part]",
-            duree: "[x semaines]",
+            contexte: "Projet afin de se former sur le développement web",
+            role: "Projet solo",
+            duree: "2 semaines",
             outils: "JavaScript, IndexedDB, service worker, Node.js"
         },
         details: {
-            contexte: "L'objectif\u00A0: suivre les pleins, la consommation et les dépenses de carburant d'un véhicule, sans compte, sans serveur et sans pistage, avec des données qui restent sur l'appareil. [À compléter\u00A0: dans quel cadre est né le projet, et pour qui.]",
-            role: "[À compléter\u00A0: ce que tu as fait toi-même (conception, code, tests…). Si tu travaillais en équipe, précise ta part.]",
+            contexte: "L'objectif\u00A0: suivre les pleins, la consommation et les dépenses de carburant d'un véhicule, sans compte, sans serveur et sans pistage, avec des données qui restent sur l'appareil.",
+            role: "L'ensemble du projet a été réalisé seul",
             demarche: [
                 "Une appli en JavaScript, sans framework ni bibliothèque extérieure, organisée en couches séparées\u00A0: l'interface, la logique de l'appli, l'enregistrement des données et les règles de calcul. Les données sont stockées dans IndexedDB, la base de données du navigateur, et un service worker rend l'appli utilisable hors ligne.",
                 "La consommation est calculée de plein à plein, en tenant compte des pleins partiels. 40 tests automatisés, unitaires et d'intégration, vérifient le code.",
-                "[À compléter\u00A0: un choix technique et pourquoi tu l'as fait, puis la principale difficulté rencontrée et comment tu l'as résolue.]"
+            
             ],
             resultat: "L'appli est en ligne et s'installe sur Android, iPhone ou ordinateur. Elle gère plusieurs véhicules, les rappels d'entretien, des statistiques sur 6 mois ou un an, et la sauvegarde des données dans un fichier, chiffré par mot de passe si on le souhaite.",
             appris: [
-                "[Une compétence technique gagnée]",
-                "[Une difficulté surmontée, et comment]",
-                "[Ce que tu ferais autrement la prochaine fois]"
+                "L'utilisation d'IndexedDB",
+                "La mise en place d'un service worker pour le hors ligne",
+                "L'écriture de tests automatisés"
             ]
         },
         gallery: [
@@ -73,23 +73,23 @@ export const projects = [
             code: "https://github.com/Clement623/carnet-budget"
         },
         bref: {
-            contexte: "[Formation, projet perso, client…]",
-            role: "[Projet solo ou en équipe, et ta part]",
-            duree: "[x semaines]",
+            contexte: "Projet afin de se former sur le développement web",
+            role: "Projet solo",
+            duree: "1 semaine",
             outils: "HTML, CSS, JavaScript, Dexie.js (IndexedDB)"
         },
         details: {
-            contexte: "L'objectif\u00A0: tenir son budget depuis son téléphone, sans serveur ni compte. Les données restent dans le navigateur de l'appareil, et rien n'est envoyé sur Internet. [À compléter\u00A0: dans quel cadre est né le projet, et pour qui.]",
-            role: "[À compléter\u00A0: ce que tu as fait toi-même (conception, code, tests…). Si tu travaillais en équipe, précise ta part.]",
+            contexte: "L'objectif\u00A0: tenir son budget depuis son téléphone, sans serveur ni compte. Les données restent dans le navigateur de l'appareil, et rien n'est envoyé sur Internet.",
+            role: "L'ensemble du projet a été réalisé seul",
             demarche: [
                 "Une appli en HTML, CSS et JavaScript, sans framework. Les opérations sont enregistrées dans IndexedDB grâce à la bibliothèque Dexie.js, et un service worker permet de l'utiliser sans connexion une fois installée.",
-                "[À compléter\u00A0: un choix technique et pourquoi tu l'as fait, puis la principale difficulté rencontrée et comment tu l'as résolue.]"
+                "Dexie.js simplifie beaucoup l'utilisation d'IndexedDB, c'est pour ça que je l'ai choisi."
             ],
             resultat: "L'appli est en ligne et s'installe sur l'écran d'accueil du téléphone. Elle suit les dépenses, les revenus et l'épargne, reporte le solde de mois en mois, ajoute les frais fixes automatiquement et permet de sauvegarder ses données sous forme de texte.",
             appris: [
-                "[Une compétence technique gagnée]",
-                "[Une difficulté surmontée, et comment]",
-                "[Ce que tu ferais autrement la prochaine fois]"
+                "L'utilisation de Dexie.js",
+                "La création d'une appli installable (PWA)",
+                "La sauvegarde et la restauration des données"
             ]
         },
         gallery: [
@@ -122,25 +122,25 @@ export const projects = [
         tags: ["Python", "Pygame"],
         links: {},
         bref: {
-            contexte: "L3 MIAGE, projet en binôme",
-            role: "[Ta part du travail dans le binôme]",
-            duree: "[x semaines]",
+            contexte: "Projet de cours en L3 MIAGE",
+            role: "Projet en binôme",
+            duree: "2 semaines",
             outils: "Python, Pygame"
         },
         details: {
-            contexte: "Un projet de L3 MIAGE réalisé en binôme\u00A0: un jeu d'arcade complet, codé en Python avec la bibliothèque Pygame. [À compléter\u00A0: la consigne de départ et ses contraintes.]",
-            role: "[À compléter\u00A0: qui a fait quoi dans le binôme, et ta part à toi.]",
+            contexte: "Un projet de L3 MIAGE réalisé en binôme\u00A0: un jeu d'arcade complet, codé en Python avec la bibliothèque Pygame.",
+            role: "L'ensemble du projet a été réalisé en binôme",
             demarche: [
                 "Le tunnel est généré au fur et à mesure\u00A0: chaque tronçon part de la fin du précédent, avec une hauteur tirée au hasard et des parois courbes. Plus on avance, plus il se resserre et plus le décor défile vite.",
                 "Le vaisseau se pilote avec de l'inertie (accélération, freinage, vitesse maximale) et tire dans plusieurs directions. Une onde de choc le poursuit\u00A0: s'il ralentit trop, elle le rattrape.",
                 "Des portails déclenchent un événement au hasard\u00A0: le tunnel bascule à la verticale, les commandes s'inversent après un compte à rebours, ou le joueur entre dans «\u00A0l'enfer\u00A0», un passage beaucoup plus étroit.",
-                "[À compléter\u00A0: la principale difficulté rencontrée et comment vous l'avez résolue.]"
+                "Tout a été prévu pour fonctionner dans les deux sens, à l'horizontale et à la verticale\u00A0: le tunnel, la caméra et les collisions."
             ],
             resultat: "Un jeu jouable de bout en bout\u00A0: un menu avec six vaisseaux au choix, des planètes, des astéroïdes et des ennemis qui tirent sur le joueur, un score qui grimpe avec la distance, une pause, des musiques et des bruitages, puis un écran de fin animé pour rejouer.",
             appris: [
-                "[Une compétence technique gagnée]",
-                "[Une difficulté surmontée, et comment]",
-                "[Ce que tu ferais autrement la prochaine fois]"
+                "L'utilisation de Pygame",
+                "La génération aléatoire d'un niveau",
+                "Le travail en binôme"
             ]
         },
         // format: "paysage" : captures d'écran d'ordinateur, plus larges que hautes
@@ -162,6 +162,57 @@ export const projects = [
                 format: "paysage",
                 alt: "Message « Inversion dans 2 » en haut de l'écran de jeu",
                 legende: "Un compte à rebours prévient le joueur avant l'inversion des commandes."
+            }
+        ]
+    },
+    {
+        slug: "blackjack",
+        title: "Blackjack",
+        featured: true,
+        type: "Jeu de cartes en Python",
+        // Pas d'année ni de durée : tant qu'elles manquent, le badge et la ligne « Durée » ne s'affichent pas
+        summary: "Un Blackjack en Python, dans la console\u00A0: plusieurs joueurs, des robots et la sauvegarde de la partie.",
+        image: "/images/projets/blackjack/principale.webp",
+        imageAlt: "La table de Blackjack dans la console\u00A0: le joueur a un as et un roi, et le jeu affiche «\u00A0Bravo vous avez fait un Blackjack\u00A0»",
+        tags: ["Python", "Colorama"],
+        links: {},
+        bref: {
+            contexte: "Projet de cours",
+            role: "Conception et code du jeu",
+            outils: "Python, Colorama"
+        },
+        details: {
+            contexte: "Un projet de cours\u00A0: un Blackjack complet en Python, qui se joue dans la console et qui respecte toutes les règles du jeu, cas particuliers compris.",
+            role: "La conception et le code du jeu\u00A0: l'affichage de la table, les règles, les robots et la sauvegarde.",
+            demarche: [
+                "Les cartes sont tirées dans un sabot de 6 jeux mélangés. La table est dessinée avec des caractères\u00A0: chaque carte a son cadre, et les cœurs et les carreaux s'affichent en rouge grâce à Colorama.",
+                "À son tour, le joueur choisit son action\u00A0: tirer une carte, rester, doubler sa mise, abandonner, s'assurer si le croupier montre un as, ou séparer son jeu (split) quand il a deux cartes identiques. Avec un as, il choisit s'il compte pour 1 ou 11.",
+                "Des robots peuvent compléter la table, avec quatre façons de jouer\u00A0: au hasard, en ne gardant que les Blackjacks, comme le croupier, ou de façon «\u00A0optimisée\u00A0» avec la stratégie de base du Blackjack.",
+                "La partie peut être sauvegardée dans un fichier à plusieurs moments, puis reprise plus tard."
+            ],
+            resultat: "Un jeu complet, de la mise en place de la table jusqu'au paiement des gains. On choisit le nombre de places, on mise, on joue contre le croupier, puis on peut rester pour une nouvelle manche.",
+            appris: [
+                "La gestion de l'affichage dans la console",
+                "Le respect de règles avec beaucoup de cas particuliers",
+                "La sauvegarde et la reprise d'une partie"
+            ]
+        },
+        // Pas de format: "paysage" : les captures de la console sont plus hautes que larges
+        gallery: [
+            {
+                image: "/images/projets/blackjack/mise-en-place.webp",
+                alt: "La console au début d'une partie\u00A0: table de 3 places, prénom et somme de départ du joueur, puis ajout de deux robots",
+                legende: "La mise en place\u00A0: le nombre de places, les joueurs, les robots et les mises."
+            },
+            {
+                image: "/images/projets/blackjack/robot-double.webp",
+                alt: "La table dans la console\u00A0: RobotOpti double sa mise, qui passe à 20\u00A0€, et tire un 6 de pique",
+                legende: "Le robot optimisé double sa mise avec 9 contre le 4 du croupier."
+            },
+            {
+                image: "/images/projets/blackjack/tirer-une-carte.webp",
+                alt: "La table dans la console\u00A0: avec 15, le joueur tire un 9 de cœur, dépasse 21 et son score passe à PERDU",
+                legende: "Avec 15, le joueur tire une carte de plus et dépasse 21."
             }
         ]
     },

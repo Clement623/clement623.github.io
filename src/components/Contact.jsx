@@ -8,7 +8,7 @@ function Contact() {
         <section id="contact">
             <div ref={ref} className={`${styles.bloc} ${classeApparition}`}>
                 <h2>On en parle ?</h2>
-                <p className={styles.texte}>Ce que je recherche</p>
+                <p className={styles.texte}>Un stage, une alternance ou une question sur un projet&nbsp;? Écrivez-moi.</p>
                 {/* <wbr /> : si l'adresse ne tient pas sur une ligne, elle se coupe après le @ */}
                 <a href="mailto:adrot.clement@gmail.com" className={styles.email}>
                     adrot.clement@<wbr />gmail.com

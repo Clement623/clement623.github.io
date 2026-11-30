@@ -15,7 +15,7 @@ function Hero() {
                 <h1>
                     Bonjour, je suis <span className={styles.nom}>Clément Adrot</span>
                 </h1>
-                <p className={styles.accroche}>phrase d'accroche</p>
+                <p className={styles.accroche}>Étudiant en M1 MIAGE à l'Université Toulouse Capitole, j'aime découvrir des technologies et faire des petits projets avec.</p>
                 <ul className={styles.menu}>
                     <li>
                         <Link to="/#projets" className={styles.buttonProjet}>

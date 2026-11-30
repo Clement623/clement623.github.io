@@ -30,7 +30,7 @@ function ProjectGrid() {
     return (
         <section id="projets">
             <h2>Mes projets</h2>
-            <p className={styles.intro}>phrase d'accroche</p>
+            <p className={styles.intro}>Des projets perso et des projets de cours.</p>
 
             <ProjectFilters filtres={filtres} filtreActif={filtreActif} onChange={setFiltreActif} />
 
