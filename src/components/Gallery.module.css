@@ -48,6 +48,13 @@
     box-shadow: 0 8px 24px rgba(47, 24, 45, 0.12);
 }
 
+/* Captures d'écran d'ordinateur (format: "paysage" dans projects.js) :
+   plus larges que hautes, on les montre en entier, sans recadrer le haut */
+.paysage {
+    aspect-ratio: 16 / 10;
+    object-position: center;
+}
+
 .legende {
     margin-top: var(--espace-3);
     color: var(--encre-douce);

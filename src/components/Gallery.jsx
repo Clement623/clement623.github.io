@@ -13,7 +13,12 @@ function Gallery({ images }) {
                         <figure className={styles.figure}>
                             <div className={styles.tuile}>
                                 {/* loading="lazy" : l'image ne se charge que lorsqu'on approche de la galerie */}
-                                <img src={image.image} alt={image.alt} loading="lazy" className={styles.image} />
+                                <img
+                                    src={image.image}
+                                    alt={image.alt}
+                                    loading="lazy"
+                                    className={`${styles.image} ${image.format === "paysage" ? styles.paysage : ""}`}
+                                />
                             </div>
                             <figcaption className={styles.legende}>{image.legende}</figcaption>
                         </figure>

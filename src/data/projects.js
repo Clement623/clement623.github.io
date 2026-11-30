@@ -111,6 +111,61 @@ export const projects = [
         ]
     },
     {
+        slug: "voyage-interstellaire",
+        title: "Voyage Interstellaire",
+        featured: true,
+        type: "Jeu vidéo en Python",
+        year: "2026",
+        summary: "Un jeu d'arcade en Python\u00A0: un vaisseau file dans un tunnel spatial sans fin, entre planètes, astéroïdes et ennemis.",
+        image: "/images/projets/interstellaire/principale.webp",
+        imageAlt: "Le vaisseau dans le tunnel spatial, près d'un portail et de planètes",
+        tags: ["Python", "Pygame"],
+        links: {},
+        bref: {
+            contexte: "L3 MIAGE, projet en binôme",
+            role: "[Ta part du travail dans le binôme]",
+            duree: "[x semaines]",
+            outils: "Python, Pygame"
+        },
+        details: {
+            contexte: "Un projet de L3 MIAGE réalisé en binôme\u00A0: un jeu d'arcade complet, codé en Python avec la bibliothèque Pygame. [À compléter\u00A0: la consigne de départ et ses contraintes.]",
+            role: "[À compléter\u00A0: qui a fait quoi dans le binôme, et ta part à toi.]",
+            demarche: [
+                "Le tunnel est généré au fur et à mesure\u00A0: chaque tronçon part de la fin du précédent, avec une hauteur tirée au hasard et des parois courbes. Plus on avance, plus il se resserre et plus le décor défile vite.",
+                "Le vaisseau se pilote avec de l'inertie (accélération, freinage, vitesse maximale) et tire dans plusieurs directions. Une onde de choc le poursuit\u00A0: s'il ralentit trop, elle le rattrape.",
+                "Des portails déclenchent un événement au hasard\u00A0: le tunnel bascule à la verticale, les commandes s'inversent après un compte à rebours, ou le joueur entre dans «\u00A0l'enfer\u00A0», un passage beaucoup plus étroit.",
+                "[À compléter\u00A0: la principale difficulté rencontrée et comment vous l'avez résolue.]"
+            ],
+            resultat: "Un jeu jouable de bout en bout\u00A0: un menu avec six vaisseaux au choix, des planètes, des astéroïdes et des ennemis qui tirent sur le joueur, un score qui grimpe avec la distance, une pause, des musiques et des bruitages, puis un écran de fin animé pour rejouer.",
+            appris: [
+                "[Une compétence technique gagnée]",
+                "[Une difficulté surmontée, et comment]",
+                "[Ce que tu ferais autrement la prochaine fois]"
+            ]
+        },
+        // format: "paysage" : captures d'écran d'ordinateur, plus larges que hautes
+        gallery: [
+            {
+                image: "/images/projets/interstellaire/menu.webp",
+                format: "paysage",
+                alt: "Écran d'accueil du jeu Voyage Interstellaire",
+                legende: "Le menu\u00A0: les flèches font défiler six vaisseaux au choix."
+            },
+            {
+                image: "/images/projets/interstellaire/tunnel-vertical.webp",
+                format: "paysage",
+                alt: "Le tunnel du jeu, à la verticale",
+                legende: "Après certains portails, le tunnel bascule à la verticale."
+            },
+            {
+                image: "/images/projets/interstellaire/inversion.webp",
+                format: "paysage",
+                alt: "Message « Inversion dans 2 » en haut de l'écran de jeu",
+                legende: "Un compte à rebours prévient le joueur avant l'inversion des commandes."
+            }
+        ]
+    },
+    {
         slug: "solveur-argumentation",
         title: "Solveur de cadres d'argumentation",
         featured: false,
