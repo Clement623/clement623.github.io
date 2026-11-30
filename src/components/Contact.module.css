@@ -1,0 +1,110 @@
+/* Le grand bloc prune. position: relative et overflow: hidden servent
+   aux formes décoratives (voir en bas), qui sont coupées aux bords du bloc. */
+.bloc {
+    position: relative;
+    overflow: hidden;
+    padding: var(--espace-7) var(--espace-5);
+    border-radius: var(--arrondi-bloc);
+    background-color: var(--encre);
+    color: var(--fond);
+}
+
+/* Le contenu passe au-dessus des formes décoratives */
+.bloc > * {
+    position: relative;
+}
+
+.texte {
+    max-width: 32em;
+    color: var(--trait);
+}
+
+/* L'adresse e-mail, en grand et en citron */
+.email {
+    display: inline-block;
+    margin-bottom: var(--espace-6);
+    padding: 6px 0;             /* zone cliquable d'au moins 44 px de haut */
+    color: var(--aplat-citron);
+    font-family: var(--police-titre);
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;    /* sécurité : une adresse trop longue passe à la ligne au lieu de déborder */
+}
+
+.email:hover {
+    color: var(--surface);
+}
+
+.liens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Boutons blancs sur fond sombre (charte) */
+.liens a {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--surface);
+    color: var(--encre);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.liens a:hover {
+    background-color: var(--aplat-rose);
+    color: var(--encre);
+    transform: translateY(-1px);
+}
+
+/* Sur le fond sombre, le contour violet se voit mal : on passe en citron */
+.bloc a:focus-visible {
+    outline-color: var(--aplat-citron);
+}
+
+/* Tablette et ordinateur : plus d'espace, et les formes de la maquette */
+@media (min-width: 768px) {
+    .bloc {
+        padding: var(--espace-8);
+    }
+
+    .email {
+        font-size: 28px;
+    }
+
+    /* Grand cercle pêche, coupé dans le coin en haut à droite */
+    .bloc::before {
+        content: "";
+        position: absolute;
+        top: -80px;
+        right: -80px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background-color: var(--aplat-peche);
+    }
+
+    /* Petit rond framboise, en bas à droite */
+    .bloc::after {
+        content: "";
+        position: absolute;
+        right: var(--espace-8);
+        bottom: -24px;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background-color: var(--couleur-principale);
+    }
+}
+
+@media (min-width: 1024px) {
+    .email {
+        font-size: 32px;
+    }
+}

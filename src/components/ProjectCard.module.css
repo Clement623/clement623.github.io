@@ -1,36 +1,72 @@
+/* La carte est une colonne Flexbox qui prend toute la hauteur de sa case :
+   les mots-clés peuvent ainsi s'aligner en bas de toutes les cartes d'une ligne. */
 .card {
-    background-color: var(--surface);
-    border: 1px solid var(--trait) ;
-    border-radius: 28px;
-    padding: 16px;
+    display: flex;
+    flex-direction: column;
     height: 100%;
+    padding: var(--espace-3);
+    border: 1px solid var(--trait);
+    border-radius: var(--arrondi-carte);
+    background-color: var(--surface);
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
+/* Survol : la carte remonte de 4 px avec une ombre douce (charte) */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(47, 24, 45, 0.12);
+}
+
+/* Focus clavier : même contour violet que les boutons.
+   Il s'affichera quand la carte contiendra un lien vers la page projet (phase 6). */
+.card:focus-within {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 3px;
+}
+
+/* Le cadre coloré autour de la capture. La couleur vient de ProjectGrid
+   (variable --aplat-carte) ; lilas par défaut si elle n'est pas définie. */
+.visuel {
+    margin-bottom: var(--espace-4);
+    padding: var(--espace-4) var(--espace-4) 0;
+    overflow: hidden;
+    border-radius: var(--arrondi-image);
+    background-color: var(--aplat-carte, var(--aplat-lilas));
+}
+
+/* La capture, comme une fenêtre qui sort du bas du cadre */
 .imgCard {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
-    border-radius: 20px;
-    background-color: var(--aplat-lilas);
-    
+    object-position: top;
+    border-radius: var(--arrondi-capture) var(--arrondi-capture) 0 0;
+    background-color: var(--surface);
 }
 
-.tag {
-    display: flex;
-    gap: 8px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    flex-wrap: wrap;
-}
-
-.tag li {
-    padding: 4px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--trait);
-    font-size: 14px;
+.card h3 {
+    margin: 0 var(--espace-2) var(--espace-2);
 }
 
 .summary {
-    color: var(--encre-douce)
+    margin: 0 var(--espace-2) var(--espace-4);
+    color: var(--encre-douce);
+}
+
+/* margin-top: auto pousse les mots-clés tout en bas de la carte */
+.tag {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+    list-style: none;
+    margin: auto var(--espace-2) var(--espace-2);
+    padding: 0;
+}
+
+.tag li {
+    padding: 2px 12px;
+    border: 1px solid var(--trait);
+    border-radius: var(--arrondi-pilule);
+    font-size: 14px;
+    font-weight: 500;
 }

@@ -1,8 +1,11 @@
 import styles from "./ProjectCard.module.css"
-function ProjectCard({image, imageAlt, title, summary, tags, slug}) {
+
+function ProjectCard({ image, imageAlt, title, summary, tags }) {
     return (
         <article className={styles.card}>
-            <img src={image} alt={imageAlt} className={styles.imgCard}/>
+            <div className={styles.visuel}>
+                <img src={image} alt={imageAlt} className={styles.imgCard} />
+            </div>
             <h3>{title}</h3>
             <p className={styles.summary}>{summary}</p>
             <ul className={styles.tag}>
@@ -13,4 +16,5 @@ function ProjectCard({image, imageAlt, title, summary, tags, slug}) {
         </article>
     )
 }
+
 export default ProjectCard

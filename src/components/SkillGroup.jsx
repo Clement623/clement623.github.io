@@ -1,8 +1,10 @@
-function SkillGroup({title, skills}) {
+import styles from "./SkillGroup.module.css"
+
+function SkillGroup({title, skills, couleur}) {
     return (
-        <div>
+        <div className={styles.corps} style={{backgroundColor: couleur}}>
             <h4>{title}</h4>
-            <ul>
+            <ul className={styles.menu}>
                 {skills.map((skill) => (
                     <li key={skill}>{skill}</li>
                 ))}

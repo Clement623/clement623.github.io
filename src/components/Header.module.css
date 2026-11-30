@@ -1,29 +1,57 @@
-.head{
+/* Le nom à gauche, le menu à droite.
+   flex-wrap : sur un écran étroit, le menu passe sous le nom au lieu de déborder. */
+.head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 24px 16px 24px;
+    gap: var(--espace-2) var(--espace-5);
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: var(--espace-4) var(--marge-page);
 }
 
-.head p{
-    margin:0;
-    font-family: var(--police-titre);
-    font-weight: bold;
-}
-
-.menu{
+.nom {
     display: flex;
-    gap: 24px;
-    list-style-type: none;
-    margin:0; 
+    align-items: center;
+    gap: var(--espace-3);
+    margin: 0;
+    font-family: var(--police-titre);
+    font-weight: 700;
+}
+
+/* Le rond framboise avec les initiales */
+.logo {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--couleur-principale);
+    color: var(--surface);
+    font-size: 14px;
+}
+
+.menu {
+    display: flex;
+    gap: var(--espace-1);
+    list-style: none;
+    margin: 0;
     padding: 0;
 }
 
+/* Chaque lien devient une petite pilule de 44 px de haut au moins (zone cliquable) */
 .menu a {
-    text-decoration: none;
+    display: block;
+    padding: 10px 14px;
+    border-radius: var(--arrondi-pilule);
     color: var(--encre);
+    text-decoration: none;
+    transition: background-color 0.2s;
 }
 
-.menu a:hover{
-    color:var(--couleur-principale-survol)
+/* Survol : fond rose (charte) */
+.menu a:hover {
+    background-color: var(--aplat-rose);
+    color: var(--encre);
 }

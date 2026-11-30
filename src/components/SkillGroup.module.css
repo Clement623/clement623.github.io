@@ -1,0 +1,34 @@
+/* Le bloc coloré : sa couleur de fond arrive par la prop « couleur » */
+.corps {
+    padding: var(--espace-4) var(--espace-5);
+    border-radius: var(--arrondi-carte);
+}
+
+/* Le titre du groupe, en petite étiquette majuscule */
+.corps h4 {
+    margin: 0 0 var(--espace-3);
+    font-family: var(--police-texte);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Chaque compétence : une pilule blanche */
+.menu li {
+    padding: 2px 12px;
+    border: 1px solid var(--trait);
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--surface);
+    font-size: 14px;
+    font-weight: 500;
+}

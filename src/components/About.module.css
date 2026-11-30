@@ -1,0 +1,61 @@
+/* Mobile : la présentation, puis les compétences en dessous */
+.corps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-7);
+}
+
+/* Bouton CV : même style que « Me contacter » (secondaire, contour encre) */
+.boutonCv {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espace-2);
+    margin-top: var(--espace-2);
+    padding: 12px 24px;
+    border: 2px solid var(--encre);
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--surface);
+    color: var(--encre);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.boutonCv:hover {
+    color: var(--couleur-principale-survol);
+    transform: translateY(-1px);
+}
+
+/* Les trois blocs de compétences, l'un sous l'autre */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Tablette et ordinateur : deux colonnes de même largeur */
+@media (min-width: 768px) {
+    .corps {
+        flex-direction: row;
+        gap: var(--espace-7);
+    }
+
+    .gauche,
+    .droite {
+        flex: 1;
+    }
+
+    .boutonCv {
+        display: inline-flex;
+    }
+}
+
+@media (min-width: 1024px) {
+    .corps {
+        gap: var(--espace-8);
+    }
+}

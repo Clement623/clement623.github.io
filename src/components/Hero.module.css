@@ -1,51 +1,152 @@
-.corps{
+/* ---------- Mobile (par défaut) : tout est empilé ---------- */
+.corps {
     display: flex;
-    align-items: center;
-    gap: 48px;
-    padding: 16px 24px 16px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-6);
 }
-
-.menu {
-    display: flex;
-    gap: 24px;
-    list-style: none;
-    padding: 0;
-    margin:0
-}
-
-.menu a{
-    text-decoration: none;
-    border-radius: 999px;
-    display: inline-block;
-    padding: 12px 16px
-}
-
-.buttonProjet {
-    background-color: var(--couleur-principale);
-    color: white;
-}
-
-.buttonContact {
-    background-color: var(--surface);
-    color: var(--encre);
-    border: 2px solid var(--encre)
-}
-.menu .buttonProjet:hover {
-    background-color: var(--couleur-principale-survol);
-}
-
-.menu .buttonContact:hover {
-    color:var(--couleur-principale-survol)
-}
-
 
 .blocGauche {
-    flex: 1
+    flex: 1;
 }
 
+/* La photo, entourée d'un anneau pêche comme sur la maquette */
 .pdp {
-    border-radius: 50%;
-    width: 380px;
-    height: 380px;
+    order: -1;              /* sur mobile, la photo s'affiche avant le texte */
     flex-shrink: 0;
+    width: 160px;
+    height: 160px;
+    margin: var(--espace-3);
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 var(--espace-3) var(--aplat-peche);
+}
+
+/* Le badge menthe avec un point, au-dessus du titre */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-2);
+    padding: 6px 14px;
+    border-radius: var(--arrondi-pilule);
+    background-color: var(--aplat-menthe);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.badge::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--encre);
+}
+
+/* Le nom surligné en citron */
+.nom {
+    padding: 0 0.12em;
+    border-radius: var(--arrondi-capture);
+    background-color: var(--aplat-citron);
+    box-decoration-break: clone;            /* garde le surlignage propre si le nom passe à la ligne */
+    -webkit-box-decoration-break: clone;
+}
+
+.accroche {
+    margin-bottom: var(--espace-6);
+    font-size: 18px;
+    line-height: 1.55;
+}
+
+/* Les deux boutons : l'un sous l'autre, sur toute la largeur */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--espace-2);
+    padding: 12px 24px;
+    border-radius: var(--arrondi-pilule);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+/* Bouton principal : framboise. La bordure, de la même couleur que le fond,
+   ne se voit pas : elle donne juste la même hauteur que le bouton secondaire. */
+.buttonProjet {
+    border: 2px solid var(--couleur-principale);
+    background-color: var(--couleur-principale);
+    color: var(--surface);
+}
+
+/* Survol : légèrement plus sombre, remonte de 1 px (charte) */
+.buttonProjet:hover {
+    border-color: var(--couleur-principale-survol);
+    background-color: var(--couleur-principale-survol);
+    color: var(--surface);
+    transform: translateY(-1px);
+}
+
+/* Bouton secondaire : contour encre de 2 px */
+.buttonContact {
+    border: 2px solid var(--encre);
+    background-color: var(--surface);
+    color: var(--encre);
+}
+
+.buttonContact:hover {
+    color: var(--couleur-principale-survol);
+    transform: translateY(-1px);
+}
+
+/* ---------- Tablette : deux colonnes, texte à gauche, photo à droite ---------- */
+@media (min-width: 768px) {
+    .corps {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--espace-7);
+    }
+
+    .pdp {
+        order: 0;
+        width: 260px;
+        height: 260px;
+        margin: var(--espace-4);
+        box-shadow: 0 0 0 var(--espace-4) var(--aplat-peche);
+    }
+
+    .menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu a {
+        display: inline-flex;
+    }
+}
+
+/* ---------- Ordinateur ---------- */
+@media (min-width: 1024px) {
+    .corps {
+        gap: var(--espace-8);
+    }
+
+    .pdp {
+        width: 380px;
+        height: 380px;
+        margin: var(--espace-5);
+        box-shadow: 0 0 0 var(--espace-5) var(--aplat-peche);
+    }
+
+    .accroche {
+        font-size: 21px;
+    }
 }

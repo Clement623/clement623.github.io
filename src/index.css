@@ -1,45 +1,176 @@
+/* =========================================================
+   CHARTE GRAPHIQUE
+   Tout se règle ici, une seule fois, puis se réutilise partout
+   avec var(--nom).
+   ========================================================= */
 :root {
-  --police-titre: "Bricolage Grotesque", "Trebuchet MS", system-ui;
-  --police-texte: "DM Sans", "Segoe UI", system-ui;
-  --couleur-principale: #C9235B;
-  --couleur-principale-survol: #A90046;
-  --couleur-accent: #7552DB;
-  --fond: #FFF8F4;
-  --surface: #FFFFFF;
-  --encre: #2F182D;
-  --encre-douce: #624D60;
-  --trait: #E3D6E1;
-  --aplat-peche: #FFE2CB;
-  --aplat-lilas: #E9E4FF;
-  --aplat-menthe: #CAF3E0;
-  --aplat-citron: #FBF1B2;
-  --aplat-rose: #FEDFE2;
+    /* Polices */
+    --police-titre: "Bricolage Grotesque", "Trebuchet MS", system-ui;
+    --police-texte: "DM Sans", "Segoe UI", system-ui;
 
+    /* Couleurs */
+    --couleur-principale: #C9235B;
+    --couleur-principale-survol: #A90046;
+    --couleur-accent: #7552DB;
+    --fond: #FFF8F4;
+    --surface: #FFFFFF;
+    --encre: #2F182D;
+    --encre-douce: #624D60;
+    --trait: #E3D6E1;
+    --aplat-peche: #FFE2CB;
+    --aplat-lilas: #E9E4FF;
+    --aplat-menthe: #CAF3E0;
+    --aplat-citron: #FBF1B2;
+    --aplat-rose: #FEDFE2;
+
+    /* Espacements : l'échelle de la charte (4, 8, 12, 16, 24, 32, 48, 64, 96 px) */
+    --espace-1: 4px;
+    --espace-2: 8px;
+    --espace-3: 12px;
+    --espace-4: 16px;
+    --espace-5: 24px;
+    --espace-6: 32px;
+    --espace-7: 48px;
+    --espace-8: 64px;
+    --espace-9: 96px;
+
+    /* Arrondis (un peu plus petits sur mobile, voir les media queries plus bas) */
+    --arrondi-capture: 12px;
+    --arrondi-image: 20px;
+    --arrondi-carte: 24px;
+    --arrondi-bloc: 32px;
+    --arrondi-pilule: 999px;
+
+    /* Mise en page */
+    --largeur-max: 1200px;      /* largeur maximale du contenu */
+    --marge-page: 16px;         /* marge à gauche et à droite de l'écran */
+    --espace-section: 48px;     /* espace entre deux sections */
 }
 
-body {
-    font-family: var(--police-texte);
-    margin: 0;
-    background-color: var(--fond);
-    color: var(--encre);
-    line-height: 1.6;
-    font-size: 18px;
-
+/* Tablette : à partir de 768 px de large */
+@media (min-width: 768px) {
+    :root {
+        --marge-page: 24px;
+        --espace-section: 64px;
+    }
 }
 
-h1, h2, h3, h4 {
-    font-family: var(--police-titre);
+/* Ordinateur : à partir de 1024 px de large */
+@media (min-width: 1024px) {
+    :root {
+        --arrondi-carte: 28px;
+        --arrondi-bloc: 40px;
+        --espace-section: 96px;
+    }
 }
 
+/* =========================================================
+   RÈGLES DE BASE
+   ========================================================= */
 *, *::before, *::after {
     box-sizing: border-box;
 }
 
-img {
-    max-width: 100%;
+body {
+    margin: 0;
+    background-color: var(--fond);
+    color: var(--encre);
+    font-family: var(--police-texte);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
+/* Titres : tailles mobiles par défaut, tailles ordinateur plus bas */
+h1, h2, h3, h4 {
+    margin: 0 0 var(--espace-4);
+    font-family: var(--police-titre);
+    font-weight: 700;
+    text-wrap: balance;     /* répartit le texte du titre sur des lignes équilibrées */
+}
+
+h1 {
+    font-size: 42px;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+}
+
+h3 {
+    font-size: 22px;
+    line-height: 1.2;
+}
+
+/* Paragraphes : 65 caractères de large au plus, pour un confort de lecture */
+p {
+    margin: 0 0 var(--espace-4);
+    max-width: 65ch;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Liens : soulignés, framboise ; framboise foncée au survol */
 a {
     color: var(--couleur-principale);
+    text-underline-offset: 0.15em;
 }
 
+a:hover {
+    color: var(--couleur-principale-survol);
+}
+
+/* Focus clavier : contour violet de 3 px, décalé de 3 px (charte).
+   :focus-visible ne s'affiche qu'à la navigation au clavier, pas au clic. */
+:focus-visible {
+    outline: 3px solid var(--couleur-accent);
+    outline-offset: 3px;
+}
+
+/* Toutes les sections de l'accueil : même largeur maximale, centrées,
+   avec la même marge sur les côtés et le même espace entre elles */
+main > section {
+    max-width: var(--largeur-max);
+    margin: var(--espace-section) auto;
+    padding: 0 var(--marge-page);
+}
+
+/* Défilement doux vers les sections (#projets, #contact…),
+   sauf si le visiteur a demandé moins d'animations dans ses réglages */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition: none !important;
+    }
+}
+
+/* Tailles ordinateur */
+@media (min-width: 1024px) {
+    body {
+        font-size: 18px;
+    }
+
+    h1 {
+        font-size: 80px;
+    }
+
+    h2 {
+        font-size: 54px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+}

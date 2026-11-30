@@ -1,0 +1,37 @@
+/* Mobile : le texte, puis le lien « Haut de page » en dessous */
+.pied {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: var(--espace-6) var(--marge-page);
+    color: var(--encre-douce);
+    font-size: 15px;
+}
+
+.pied p {
+    margin: 0;
+}
+
+/* « #top » ramène en haut de la page, sans avoir besoin d'un id */
+.haut {
+    display: inline-block;
+    padding: 10px 0;
+    color: var(--encre);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.haut:hover {
+    color: var(--couleur-principale-survol);
+}
+
+/* Tablette et ordinateur : le texte à gauche, le lien à droite */
+@media (min-width: 768px) {
+    .pied {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}

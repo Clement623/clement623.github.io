@@ -1,12 +1,51 @@
-.corps{
-    padding: 16px 24px 16px 24px;
+.intro {
+    margin-bottom: var(--espace-6);
+    color: var(--encre-douce);
 }
 
+/* Mobile : une carte par ligne */
 .grille {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-template-columns: 1fr;
+    gap: var(--espace-5);
     list-style: none;
-    margin: 0; 
+    margin: 0;
     padding: 0;
+}
+
+/* Une couleur d'aplat par carte, dans l'ordre de la maquette, puis on recommence.
+   On ne fait que remplir une variable : c'est ProjectCard.module.css qui l'utilise,
+   car une variable CSS se transmet aux éléments qui sont à l'intérieur. */
+.grille > li:nth-child(5n + 1) {
+    --aplat-carte: var(--aplat-peche);
+}
+
+.grille > li:nth-child(5n + 2) {
+    --aplat-carte: var(--aplat-lilas);
+}
+
+.grille > li:nth-child(5n + 3) {
+    --aplat-carte: var(--aplat-menthe);
+}
+
+.grille > li:nth-child(5n + 4) {
+    --aplat-carte: var(--aplat-citron);
+}
+
+.grille > li:nth-child(5n + 5) {
+    --aplat-carte: var(--aplat-rose);
+}
+
+/* Tablette : deux colonnes */
+@media (min-width: 768px) {
+    .grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Ordinateur : trois colonnes */
+@media (min-width: 1024px) {
+    .grille {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
